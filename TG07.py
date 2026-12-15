@@ -1,4 +1,4 @@
-"""Mencari rute Knight's Tour pada papan catur 8 x 8."""
+"""cari rute knight's tour pada papan catur 8 x 8"""
 
 import random
 
@@ -14,7 +14,7 @@ KOLOM = "ABCDEFGH"
 
 
 def langkah_valid(posisi, ukuran=UKURAN_PAPAN):
-    """Menghasilkan semua kotak yang dapat dicapai kuda dari posisi."""
+    """hasilin semua kotak yang bisa dicapai kuda dari posisi"""
     baris, kolom = posisi
     for delta_baris, delta_kolom in LANGKAH_KUDA:
         tujuan = (baris + delta_baris, kolom + delta_kolom)
@@ -23,7 +23,7 @@ def langkah_valid(posisi, ukuran=UKURAN_PAPAN):
 
 
 def cari_tur(posisi_awal, closed_tour=False):
-    """Mengembalikan rute Knight's Tour atau None jika tidak ditemukan."""
+    """balikin rute atau none jika tidak ditemukan"""
     seed = (
         posisi_awal[0] * UKURAN_PAPAN + posisi_awal[1]
     ) * 2 + int(closed_tour)
@@ -41,7 +41,7 @@ def cari_tur(posisi_awal, closed_tour=False):
             if not kandidat:
                 break
 
-            # Warnsdorff memilih kotak dengan pilihan lanjutan paling sedikit.
+            # warnsdorff pilih kotak dengan pilihan lanjutan paling dikit
             derajat = {
                 tujuan: sum(
                     tetangga not in dikunjungi
@@ -67,7 +67,7 @@ def cari_tur(posisi_awal, closed_tour=False):
 
 
 def tampilkan_rute(rute, closed_tour=False):
-    """Menampilkan nomor urutan pada papan dan daftar kotak yang dilalui."""
+    """nampilin nomor urutan pada papan dan daftar kotak yang dilalui."""
     papan = [[0] * UKURAN_PAPAN for _ in range(UKURAN_PAPAN)]
     for nomor, (baris, kolom) in enumerate(rute, start=1):
         papan[baris][kolom] = nomor
